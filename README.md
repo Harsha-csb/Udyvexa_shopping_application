@@ -143,19 +143,56 @@ Base URL: `http://localhost:8080/api`
 
 Supported catalog categories: `shoes`, `clothes`, `glasses`, `skincare`, `watches`, `accessories`, `beauty_products`, `electronics`, `bags`, and `sports_fitness`. Mutating requests require CSRF protection. See [docs/API_REFERENCE.md](docs/API_REFERENCE.md) for request schemas, authorization, order status transitions, and analytics.
 
-## Deploy the frontend to Vercel
+## Deploy the frontend and backend
 
-The React frontend can be deployed independently. In Vercel, import the GitHub repository `Harsha-csb/Udyvexa_shopping_application` and configure:
+The frontend is already deployed to Vercel at
+[`udyvexashoppingapplication.vercel.app`](https://udyvexashoppingapplication.vercel.app).
+Its current production deployment contains only the frontend. The backend needs a
+separate Java 25 host and a hosted PostgreSQL database.
 
-- **Root Directory:** `frontend`
-- **Framework Preset:** Vite
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Production Branch:** `main`
+### Backend on Render
 
-The Vercel configuration in `frontend/vercel.json` rewrites client-side routes to the React app entry point. Once the GitHub repository is connected, pushes to `main` trigger production deployments; pull requests receive preview deployments.
+1. For a demo, create a PostgreSQL database in Render and keep its connection
+   details private. Render's free web services sleep after 15 minutes without
+   traffic, and free PostgreSQL databases expire after 30 days. The blueprint's
+   `free` backend plan and a free database are for testing only, not production
+   orders. For production, choose paid plans with persistent storage after
+   reviewing current pricing; do not create billable resources until you approve
+   the cost.
+2. In Render, create a Blueprint from this repository and select the branch to deploy.
+   The root `render.yaml` describes the backend Docker service. The service expects
+   `DB_URL` (a JDBC URL beginning with `jdbc:postgresql://`), `DB_USERNAME`, and
+   `DB_PASSWORD`; set these as Render secrets/environment variables, not in source.
+3. Keep `APP_CORS_ALLOWED_ORIGINS` set to the exact Vercel production origin.
+   The blueprint sets the current production Vercel domain. Add any custom
+   production domain explicitly; do not use `*` with credentialed sessions.
+4. Wait for the backend health check at `/api/auth/csrf` to pass and copy the
+   Render service's HTTPS URL. The free backend may take about a minute to wake
+   after idle.
 
-The Spring Boot API is not deployed with this frontend and currently uses localhost-only CORS settings. The public storefront can render, but login, order, and admin API features will not work in production until the backend and PostgreSQL are hosted. After that, set `VITE_API_BASE_URL` in Vercel to the public API base URL (ending in `/api`) and configure the backend's production CORS and secure session-cookie settings for the Vercel domain. Do not put database credentials or private secrets in `VITE_*` variables; Vite values are public in the browser bundle.
+The backend Dockerfile builds and runs with Java 25. Session cookies are configured
+for HTTPS in the Render blueprint.
+
+### Connect Vercel to the backend
+
+The Vercel project settings are currently already set to **Root Directory**
+`frontend` and the **Vite** framework preset. Keep **Build Command** as
+`npm run build` and **Output Directory** as `dist`; `frontend/vercel.json`
+declares these values and preserves the single-page-app route rewrite.
+
+In the Vercel project settings, add `VITE_API_BASE_URL` for the Production
+environment with the Render HTTPS URL followed by `/api`, for example
+`https://<your-render-service>.onrender.com/api`. The production app intentionally
+fails with a clear configuration error rather than falling back to localhost if
+this variable is missing. Do not add a trailing slash, database credentials, or
+other private secrets to a `VITE_*` variable. Redeploy the frontend after setting
+it.
+
+The storefront already uses REST API requests for catalog, authentication, and
+orders, so normal user actions communicate with the backend immediately. The app
+does not currently implement server-pushed WebSocket/SSE updates. After both
+deployments are healthy, verify product loading, registration/login, and order
+flows using test accounts and non-production data.
 
 ## Screenshots
 
