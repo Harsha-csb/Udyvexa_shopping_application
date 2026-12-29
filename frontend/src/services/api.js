@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+// Production builds call the same-origin "/api" path, which Vercel rewrites to
+// the Render backend. Local development talks to the backend on localhost.
+const apiBaseUrl =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? '/api' : 'http://localhost:8080/api');
 
 const api = axios.create({
   baseURL: apiBaseUrl,
