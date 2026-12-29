@@ -143,6 +143,20 @@ Base URL: `http://localhost:8080/api`
 
 Supported catalog categories: `shoes`, `clothes`, `glasses`, `skincare`, `watches`, `accessories`, `beauty_products`, `electronics`, `bags`, and `sports_fitness`. Mutating requests require CSRF protection. See [docs/API_REFERENCE.md](docs/API_REFERENCE.md) for request schemas, authorization, order status transitions, and analytics.
 
+## Deploy the frontend to Vercel
+
+The React frontend can be deployed independently. In Vercel, import the GitHub repository `Harsha-csb/Udyvexa_shopping_application` and configure:
+
+- **Root Directory:** `frontend`
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Production Branch:** `main`
+
+The Vercel configuration in `frontend/vercel.json` rewrites client-side routes to the React app entry point. Once the GitHub repository is connected, pushes to `main` trigger production deployments; pull requests receive preview deployments.
+
+The Spring Boot API is not deployed with this frontend and currently uses localhost-only CORS settings. The public storefront can render, but login, order, and admin API features will not work in production until the backend and PostgreSQL are hosted. After that, set `VITE_API_BASE_URL` in Vercel to the public API base URL (ending in `/api`) and configure the backend's production CORS and secure session-cookie settings for the Vercel domain. Do not put database credentials or private secrets in `VITE_*` variables; Vite values are public in the browser bundle.
+
 ## Screenshots
 
 Screenshots are not included yet. Add storefront, product detail, cart/checkout, and admin screenshots under `docs/screenshots/`, then embed them here, for example:
