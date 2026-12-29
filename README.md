@@ -152,17 +152,18 @@ separate Java 25 host and a hosted PostgreSQL database.
 
 ### Backend on Render
 
-1. For a demo, create a PostgreSQL database in Render and keep its connection
-   details private. Render's free web services sleep after 15 minutes without
-   traffic, and free PostgreSQL databases expire after 30 days. The blueprint's
-   `free` backend plan and a free database are for testing only, not production
-   orders. For production, choose paid plans with persistent storage after
-   reviewing current pricing; do not create billable resources until you approve
-   the cost.
+1. The demo Blueprint creates a free Render PostgreSQL database and connects it
+   to the backend using Render-generated host, port, database, username, and
+   password environment references. Render's free web services sleep after 15
+   minutes without traffic, and free PostgreSQL databases expire after 30 days.
+   This is for testing only, not production orders. For production, use a
+   persistent database and paid hosting after reviewing current pricing.
 2. In Render, create a Blueprint from this repository and select the branch to deploy.
-   The root `render.yaml` describes the backend Docker service. The service expects
-   `DB_URL` (a JDBC URL beginning with `jdbc:postgresql://`), `DB_USERNAME`, and
-   `DB_PASSWORD`; set these as Render secrets/environment variables, not in source.
+   The root `render.yaml` describes the backend Docker service and references
+   `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` from the
+   generated database. The application also accepts `DB_URL` as a JDBC URL
+   override when connecting to an externally hosted database. Never put
+   credentials in source.
 3. Keep `APP_CORS_ALLOWED_ORIGINS` set to the exact Vercel production origin.
    The blueprint sets the current production Vercel domain. Add any custom
    production domain explicitly; do not use `*` with credentialed sessions.

@@ -8,15 +8,36 @@ services:
     plan: free
     healthCheckPath: /api/auth/csrf
     envVars:
-      - key: DB_URL
-        sync: false
+      - key: DB_HOST
+        fromDatabase:
+          name: udyvexa-demo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: udyvexa-demo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: udyvexa-demo-db
+          property: database
       - key: DB_USERNAME
-        sync: false
+        fromDatabase:
+          name: udyvexa-demo-db
+          property: user
       - key: DB_PASSWORD
-        sync: false
+        fromDatabase:
+          name: udyvexa-demo-db
+          property: password
       - key: APP_CORS_ALLOWED_ORIGINS
         value: https://udyvexashoppingapplication.vercel.app
       - key: SESSION_COOKIE_SECURE
         value: "true"
       - key: SESSION_COOKIE_SAME_SITE
         value: none
+
+databases:
+  - name: udyvexa-demo-db
+    plan: free
+    databaseName: udyvexa_db
+    user: udyvexa_user
+    ipAllowList: []
