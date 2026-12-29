@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" fill="none">
+  <defs>
+    <linearGradient id="background" x1="62" y1="54" x2="653" y2="674" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E8EEF8"/>
+    </linearGradient>
+    <linearGradient id="object" x1="247" y1="229" x2="484" y2="510" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="286" y1="331" x2="456" y2="492" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="720" rx="32" fill="url(#background)"/>
+  <circle cx="570" cy="150" r="118" fill="#DBEAFE" fill-opacity=".72"/>
+  <circle cx="142" cy="568" r="134" fill="#EDE9FE" fill-opacity=".62"/>
+  <ellipse cx="360" cy="529" rx="174" ry="28" fill="#94A3B8" fill-opacity=".18"/>
+  <path d="m242 281 118-63 118 63v162l-118 64-118-64V281Z" fill="url(#object)" stroke="#94A3B8" stroke-opacity=".48" stroke-width="3"/>
+  <path d="m242 281 118 66 118-66M360 347v160" stroke="#94A3B8" stroke-opacity=".58" stroke-width="3"/>
+  <path d="m321 304 39 22 39-22v49l-39 22-39-22v-49Z" fill="url(#accent)" fill-opacity=".9"/>
+  <path d="M296 408h128" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+</svg>
