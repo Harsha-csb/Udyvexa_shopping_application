@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api',
+  baseURL: apiBaseUrl,
   withCredentials: true,
   withXSRFToken: true,
   xsrfCookieName: 'XSRF-TOKEN',
@@ -9,6 +11,25 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+});
+
+let csrfToken;
+
+api.interceptors.response.use((response) => {
+  if (response.config.url?.endsWith('/auth/csrf')) {
+    csrfToken = response.data.token;
+  }
+  return response;
+});
+
+api.interceptors.request.use(async (config) => {
+  if (['post', 'put', 'patch', 'delete'].includes(config.method?.toLowerCase())) {
+    if (!csrfToken) {
+      await api.get('/auth/csrf');
+    }
+    config.headers['X-XSRF-TOKEN'] = csrfToken;
+  }
+  return config;
 });
 
 export default api;

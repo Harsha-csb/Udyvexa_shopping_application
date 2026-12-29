@@ -1,0 +1,11 @@
+# Keep the Docker build context small and free of local artifacts
+target/
+.mvn/
+mvnw
+mvnw.cmd
+HELP.md
+.gitignore
+.gitattributes
+*.iml
+.idea/
+.vscode/
