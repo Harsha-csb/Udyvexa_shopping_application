@@ -19,7 +19,7 @@ UDYVEXA is a full-stack e-commerce application with a React storefront and a Jav
 | Area | Technologies |
 | --- | --- |
 | Frontend | React 19, React Router 7, Vite 8, Axios, lucide-react |
-| Backend | Java 21, Spring Boot 4, Spring MVC, Spring Security, Spring Data JPA, Hibernate, Maven |
+| Backend | Java 25, Spring Boot 4, Spring MVC, Spring Security, Spring Data JPA, Hibernate, Maven |
 | Database | PostgreSQL, Flyway |
 | Testing/linting | JUnit/Spring Boot tests, Oxlint |
 
@@ -64,7 +64,7 @@ UDYVEXA_Combined/
 
 ## Prerequisites
 
-- Java 21
+- Java 25
 - PostgreSQL 14 or newer
 - Node.js 20.19+ or 22.12+, with npm
 - Network access to download Maven/npm dependencies on first setup
